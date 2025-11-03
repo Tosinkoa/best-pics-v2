@@ -1,5 +1,0 @@
-[0.05ms] ".env"
-Resolving dependencies
-Resolved, downloaded and extracted [140]
-error: No version matching "^16.7.0" found for specifier "react-is" (but package exists)
-error: react-is@^16.7.0 failed to resolve

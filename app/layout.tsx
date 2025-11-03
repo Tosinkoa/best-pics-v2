@@ -16,8 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Best Pics - Free Stock Images & Videos",
-  description: "Discover high-quality free stock images and videos from Pixabay",
+  title: "Vizly - Free Stock Images & Videos",
+  description:
+    "Discover and download high-quality free stock images and videos from Pixabay. Browse millions of stunning visuals for your next project.",
 };
 
 export default function RootLayout({

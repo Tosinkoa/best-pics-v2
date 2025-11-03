@@ -80,9 +80,9 @@ export function InfiniteScrollVideoGallery({
     <>
       <VideoGallery videos={videos} isLoading={isLoading && videos.length > 0} />
       {hasMore && (
-        <div ref={observerTarget} className="mt-8 flex justify-center py-4">
+        <div ref={observerTarget} className="mt-6 sm:mt-8 flex justify-center py-4">
           {isLoading && (
-            <div className="flex items-center gap-2 text-muted-foreground">
+            <div className="flex items-center gap-2 text-muted-foreground text-sm">
               <Loader2 className="h-4 w-4 animate-spin" />
               <span>Loading more videos...</span>
             </div>

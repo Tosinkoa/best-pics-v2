@@ -49,7 +49,7 @@ export function VideoGallery({ videos, isLoading }: VideoGalleryProps) {
 
   if (isLoading && videos.length === 0) {
     return (
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
         {Array.from({ length: 12 }).map((_, i) => (
           <Card key={i} className="overflow-hidden">
             <CardContent className="p-0">
@@ -73,13 +73,8 @@ export function VideoGallery({ videos, isLoading }: VideoGalleryProps) {
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
         {videos.map((video) => {
-          // Debug: Log video data to see what we're actually getting
-          if (process.env.NODE_ENV === "development" && videos.indexOf(video) === 0) {
-            console.log("Sample video data:", video);
-          }
-
           // Pixabay videos API provides thumbnails directly in videos object
           const getThumbnailURL = () => {
             // Use thumbnail from videos object (prefer medium, fallback to small/large)
@@ -195,20 +190,31 @@ export function VideoGallery({ videos, isLoading }: VideoGalleryProps) {
 
                   {/* Details overlay */}
                   <div className="absolute inset-0 bg-black/10 transition-colors group-hover:bg-black/0" />
-                  <div className="absolute bottom-0 left-0 right-0 translate-y-0 bg-linear-to-t from-black/60 to-transparent p-3 transition-transform group-hover:translate-y-full z-10">
+                  <div className="absolute bottom-0 left-0 right-0 translate-y-0 bg-linear-to-t from-black/60 to-transparent p-2 sm:p-3 transition-transform group-hover:translate-y-full z-10">
                     <p className="truncate text-xs text-white/90">by {video.user}</p>
-                    <div className="mt-2 flex items-center justify-between text-sm text-white">
-                      <div className="flex items-center gap-2">
-                        <Eye className="h-4 w-4" />
-                        <span>{video.views.toLocaleString()}</span>
+                    <div className="mt-1.5 sm:mt-2 flex items-center justify-between text-xs sm:text-sm text-white">
+                      <div className="flex items-center gap-1 sm:gap-2">
+                        <Eye className="h-3 w-3 sm:h-4 sm:w-4" />
+                        <span className="hidden xs:inline">
+                          {video.views.toLocaleString()}
+                        </span>
+                        <span className="xs:hidden">{(video.views / 1000).toFixed(0)}k</span>
                       </div>
-                      <div className="flex items-center gap-2">
-                        <Heart className="h-4 w-4" />
-                        <span>{video.likes.toLocaleString()}</span>
+                      <div className="flex items-center gap-1 sm:gap-2">
+                        <Heart className="h-3 w-3 sm:h-4 sm:w-4" />
+                        <span className="hidden xs:inline">
+                          {video.likes.toLocaleString()}
+                        </span>
+                        <span className="xs:hidden">{(video.likes / 1000).toFixed(0)}k</span>
                       </div>
-                      <div className="flex items-center gap-2">
-                        <Download className="h-4 w-4" />
-                        <span>{video.downloads.toLocaleString()}</span>
+                      <div className="flex items-center gap-1 sm:gap-2">
+                        <Download className="h-3 w-3 sm:h-4 sm:w-4" />
+                        <span className="hidden xs:inline">
+                          {video.downloads.toLocaleString()}
+                        </span>
+                        <span className="xs:hidden">
+                          {(video.downloads / 1000).toFixed(0)}k
+                        </span>
                       </div>
                     </div>
                   </div>
