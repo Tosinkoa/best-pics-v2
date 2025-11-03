@@ -2,23 +2,17 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useState, useTransition, useEffect } from "react";
+import { useState, useTransition } from "react";
 import { Input } from "@/components/ui/input";
 import { Search, Loader2, Image as ImageIcon, Video } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme-toggle";
 
-export function Navbar() {
-  const pathname = usePathname();
+function SearchInput({ initialQuery }: { initialQuery: string }) {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const [query, setQuery] = useState(searchParams.get("q") || "");
+  const pathname = usePathname();
+  const [query, setQuery] = useState(initialQuery);
   const [isPending, startTransition] = useTransition();
-
-  // Sync query with URL search params
-  useEffect(() => {
-    setQuery(searchParams.get("q") || "");
-  }, [searchParams]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,6 +31,31 @@ export function Navbar() {
       }
     });
   };
+
+  return (
+    <form onSubmit={handleSubmit} className="relative ml-auto flex-1 max-w-md">
+      <div className="relative">
+        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+        <Input
+          type="text"
+          placeholder="Search..."
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          className="pl-10 pr-10"
+          disabled={isPending}
+        />
+        {isPending && (
+          <Loader2 className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-muted-foreground" />
+        )}
+      </div>
+    </form>
+  );
+}
+
+export function Navbar() {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const urlQuery = searchParams.get("q") || "";
 
   const isImagesActive = pathname.startsWith("/images");
   const isVideosActive = pathname.startsWith("/videos");
@@ -80,23 +99,8 @@ export function Navbar() {
           </Link>
         </div>
 
-        {/* Search Input */}
-        <form onSubmit={handleSubmit} className="relative ml-auto flex-1 max-w-md">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              type="text"
-              placeholder="Search..."
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              className="pl-10 pr-10"
-              disabled={isPending}
-            />
-            {isPending && (
-              <Loader2 className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-muted-foreground" />
-            )}
-          </div>
-        </form>
+        {/* Search Input with key prop to reset on URL change */}
+        <SearchInput key={urlQuery} initialQuery={urlQuery} />
 
         {/* Theme Toggle */}
         <ThemeToggle />
