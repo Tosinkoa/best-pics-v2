@@ -1,0 +1,5 @@
+[291.84ms] ".env"
+Resolving dependencies
+error: Integrity check failed for tarball: @sentry/cli-linux-x64
+Resolved, downloaded and extracted [634]
+error: IntegrityCheckFailed extracting tarball from @sentry/cli-linux-x64
