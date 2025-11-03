@@ -29,7 +29,7 @@ export function HomeVideoGallery({ videos }: HomeVideoGalleryProps) {
             <div
               key={video.id}
               onClick={() => handleVideoClick(video)}
-              className="group relative aspect-video overflow-hidden rounded-lg border bg-muted shadow-sm transition-all hover:shadow-xl cursor-pointer"
+              className="group relative aspect-square md:aspect-video overflow-hidden rounded-lg border bg-muted shadow-sm transition-all hover:shadow-xl cursor-pointer"
             >
               {thumbnail && (
                 <Image
@@ -41,8 +41,8 @@ export function HomeVideoGallery({ videos }: HomeVideoGalleryProps) {
                 />
               )}
               <div className="absolute inset-0 flex items-center justify-center bg-black/40 transition-all group-hover:bg-black/50">
-                <div className="flex h-12 w-12 sm:h-16 sm:w-16 items-center justify-center rounded-full bg-white/90 transition-transform group-hover:scale-110">
-                  <Video className="h-6 w-6 sm:h-8 sm:w-8 text-primary" fill="currentColor" />
+                <div className="flex h-12 w-12 sm:h-14 sm:w-14 md:h-16 md:w-16 items-center justify-center rounded-full bg-white/90 transition-transform group-hover:scale-110">
+                  <Video className="h-6 w-6 sm:h-7 sm:w-7 md:h-8 md:w-8 text-primary" fill="currentColor" />
                 </div>
               </div>
               <div className="absolute bottom-0 left-0 right-0 bg-linear-to-t from-black/80 to-transparent p-3 sm:p-4">

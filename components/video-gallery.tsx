@@ -53,7 +53,7 @@ export function VideoGallery({ videos, isLoading }: VideoGalleryProps) {
         {Array.from({ length: 12 }).map((_, i) => (
           <Card key={i} className="overflow-hidden">
             <CardContent className="p-0">
-              <Skeleton className="aspect-video w-full" />
+              <Skeleton className="aspect-square md:aspect-video w-full" />
             </CardContent>
           </Card>
         ))}
@@ -107,7 +107,7 @@ export function VideoGallery({ videos, isLoading }: VideoGalleryProps) {
               onMouseLeave={() => handleMouseLeave(video.id)}
             >
               <CardContent className="relative p-0">
-                <div className="relative aspect-video w-full overflow-hidden bg-muted">
+                <div className="relative aspect-square md:aspect-video w-full overflow-hidden bg-muted">
                   {!loadedVideos.has(video.id) && <Skeleton className="absolute inset-0" />}
 
                   {/* Thumbnail Image - Using regular img for better compatibility with external domains */}
@@ -177,8 +177,11 @@ export function VideoGallery({ videos, isLoading }: VideoGalleryProps) {
                   {/* Play button overlay - only show when not hovering */}
                   {!isHovered && (
                     <div className="absolute inset-0 flex items-center justify-center bg-black/20 transition-colors group-hover:bg-black/10">
-                      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 backdrop-blur-sm transition-transform group-hover:scale-110">
-                        <Play className="ml-1 h-8 w-8 text-black" fill="currentColor" />
+                      <div className="flex h-12 w-12 sm:h-14 sm:w-14 md:h-16 md:w-16 items-center justify-center rounded-full bg-white/90 backdrop-blur-sm transition-transform group-hover:scale-110">
+                        <Play
+                          className="ml-1 h-6 w-6 sm:h-7 sm:w-7 md:h-8 md:w-8 text-black"
+                          fill="currentColor"
+                        />
                       </div>
                     </div>
                   )}
@@ -228,7 +231,7 @@ export function VideoGallery({ videos, isLoading }: VideoGalleryProps) {
             {Array.from({ length: 4 }).map((_, i) => (
               <Card key={`loading-${i}`} className="p-0 overflow-hidden">
                 <CardContent className="p-0">
-                  <Skeleton className="aspect-video w-full" />
+                  <Skeleton className="aspect-square md:aspect-video w-full" />
                 </CardContent>
               </Card>
             ))}
