@@ -1,4 +1,4 @@
-import { InfiniteScrollVideoGallery } from "@/components/infinite-ScrollVideoGallery";
+import { InfiniteScrollVideoGallery } from "@/components/infiniteScrollVideoGallery";
 import { fetchPixabayVideos } from "@/lib/pixabay";
 
 interface VideosPageProps {
