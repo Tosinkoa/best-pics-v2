@@ -192,12 +192,12 @@ export function Navbar() {
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
       <div className="container mx-auto md:max-w-full lg:max-w-7xl xl:max-w-7xl 2xl:max-w-7xl px-4">
-        <div className="flex h-16 items-center gap-2 sm:gap-4">
+        <div className="flex h-[60px] items-center gap-3 sm:gap-4">
           {/* Logo/Brand - Hidden when search is expanded on mobile */}
           <Link
             href="/"
             className={cn(
-              "flex items-center gap-1.5 font-semibold shrink-0 transition-all duration-200 group",
+              "flex items-center gap-0.5 sm:gap-1.5 font-semibold shrink-0 transition-all duration-200 group",
               isSearchExpanded && "hidden"
             )}
           >
