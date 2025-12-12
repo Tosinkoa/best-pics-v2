@@ -12,6 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Heart, Download, Eye, ExternalLink, User } from "lucide-react";
 import type { PixabayImage } from "@/lib/pixabay";
+import { formatNumber } from "@/lib/utils";
 
 interface ImagePreviewModalProps {
   image: PixabayImage | null;
@@ -75,7 +76,7 @@ export function ImagePreviewModal({ image, open, onOpenChange }: ImagePreviewMod
               priority
             />
           </div>
-          <DialogHeader className="px-6 pb-4">
+          <DialogHeader className="px-6">
             <DialogTitle className="capitalize">{firstTag}</DialogTitle>
             <DialogDescription className="flex items-center gap-2 pt-2">
               <User className="h-4 w-4" />
@@ -86,15 +87,15 @@ export function ImagePreviewModal({ image, open, onOpenChange }: ImagePreviewMod
             <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">
                 <Eye className="h-4 w-4" />
-                <span>{image.views.toLocaleString()} views</span>
+                <span>{formatNumber(image.views)} views</span>
               </div>
               <div className="flex items-center gap-2">
                 <Heart className="h-4 w-4" />
-                <span>{image.likes.toLocaleString()} likes</span>
+                <span>{formatNumber(image.likes)} likes</span>
               </div>
               <div className="flex items-center gap-2">
                 <Download className="h-4 w-4" />
-                <span>{image.downloads.toLocaleString()} downloads</span>
+                <span>{formatNumber(image.downloads)} downloads</span>
               </div>
             </div>
             <div className="flex gap-2">

@@ -1,4 +1,4 @@
-import { InfiniteScrollGallery } from "@/components/infinite-scroll-gallery";
+import { InfiniteScrollGallery } from "@/components/InfiniteScrollGallery";
 import { fetchPixabayImages } from "@/lib/pixabay";
 
 interface ImagesPageProps {
@@ -45,20 +45,12 @@ export default async function ImagesPage({ searchParams }: ImagesPageProps) {
   const { images, totalHits } = await getImages(query, page);
 
   return (
-    <div className="container mx-auto min-h-screen px-4 py-6 sm:py-8">
+    <div className="container mx-auto md:max-w-full lg:max-w-7xl xl:max-w-7xl 2xl:max-w-7xl min-h-screen px-4 py-6 sm:py-8">
       {query && (
         <div className="mb-4 sm:mb-6">
           <p className="text-xs sm:text-sm text-muted-foreground">
             Search results for{" "}
             <span className="font-semibold text-foreground">&ldquo;{query}&rdquo;</span>
-          </p>
-        </div>
-      )}
-
-      {totalHits > 0 && (
-        <div className="mb-4 sm:mb-6">
-          <p className="text-xs sm:text-sm text-muted-foreground">
-            Found {totalHits.toLocaleString()} images
           </p>
         </div>
       )}

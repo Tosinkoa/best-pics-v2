@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
-import { VideoGallery } from "@/components/video-gallery";
+import { VideoGallery } from "@/components/VideoGallery";
 import { Loader2 } from "lucide-react";
 import type { PixabayVideo, PixabayVideoResponse } from "@/lib/pixabay";
 

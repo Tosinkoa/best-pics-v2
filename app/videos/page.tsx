@@ -1,4 +1,4 @@
-import { InfiniteScrollVideoGallery } from "@/components/infinite-scroll-video-gallery";
+import { InfiniteScrollVideoGallery } from "@/components/infinite-ScrollVideoGallery";
 import { fetchPixabayVideos } from "@/lib/pixabay";
 
 interface VideosPageProps {
@@ -45,19 +45,12 @@ export default async function VideosPage({ searchParams }: VideosPageProps) {
   const { videos, totalHits } = await getVideos(query, page);
 
   return (
-    <div className="container mx-auto min-h-screen px-4 py-6 sm:py-8">
+    <div className="container mx-auto md:max-w-full lg:max-w-7xl xl:max-w-7xl 2xl:max-w-7xl min-h-screen px-4 py-6 sm:py-8">
       {query && (
         <div className="mb-4 sm:mb-6">
           <p className="text-xs sm:text-sm text-muted-foreground">
-            Search results for <span className="font-semibold text-foreground">&ldquo;{query}&rdquo;</span>
-          </p>
-        </div>
-      )}
-      
-      {totalHits > 0 && (
-        <div className="mb-4 sm:mb-6">
-          <p className="text-xs sm:text-sm text-muted-foreground">
-            Found {totalHits.toLocaleString()} videos
+            Search results for{" "}
+            <span className="font-semibold text-foreground">&ldquo;{query}&rdquo;</span>
           </p>
         </div>
       )}
@@ -75,7 +68,9 @@ export default async function VideosPage({ searchParams }: VideosPageProps) {
           {query ? (
             <>
               <h2 className="mb-2 text-xl sm:text-2xl font-semibold">No videos found</h2>
-              <p className="text-sm sm:text-base text-muted-foreground">No results for &ldquo;{query}&rdquo;. Try a different search term.</p>
+              <p className="text-sm sm:text-base text-muted-foreground">
+                No results for &ldquo;{query}&rdquo;. Try a different search term.
+              </p>
             </>
           ) : (
             <>

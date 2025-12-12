@@ -5,9 +5,9 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Search, Image as ImageIcon, Video, X } from "lucide-react";
+import { Search, Image as ImageIcon, Video, X, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 interface SearchInputProps {
   initialQuery: string;
@@ -76,6 +76,20 @@ function SearchInput({ initialQuery, isExpanded, onExpand, onCollapse }: SearchI
     }
   };
 
+  const handleClear = () => {
+    setQuery("");
+    // Clear search results by navigating to the page without query params
+    if (pathname.startsWith("/images")) {
+      router.push("/images");
+    } else if (pathname.startsWith("/videos")) {
+      router.push("/videos");
+    }
+    // Focus back on input after clearing
+    if (inputRef.current) {
+      inputRef.current.focus();
+    }
+  };
+
   // On mobile: show icon button when collapsed, full search when expanded
   // On desktop: always show full search input
   if (!isExpanded) {
@@ -90,21 +104,33 @@ function SearchInput({ initialQuery, isExpanded, onExpand, onCollapse }: SearchI
           className="md:hidden"
           aria-label="Search"
         >
-          <Search className="h-4 w-4" />
+          <Search className="size-5" />
         </Button>
 
         {/* Desktop: Full search input */}
         <form onSubmit={handleSubmit} className="hidden md:flex relative flex-1 max-w-md">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground pointer-events-none z-10" />
+            <Search className="absolute left-3 top-1/2 size-5 -translate-y-1/2 text-muted-foreground pointer-events-none z-10" />
             <Input
               type="search"
               placeholder="Search images and videos..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="pl-10 pr-10 text-sm w-full"
+              className="pl-10 pr-9 text-sm w-full [&::-webkit-search-cancel-button]:hidden [&::-ms-clear]:hidden"
               autoComplete="off"
             />
+            {query && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                onClick={handleClear}
+                className="absolute right-1 top-1/2 h-6 w-6 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                aria-label="Clear search"
+              >
+                <X className="h-3.5 w-3.5" />
+              </Button>
+            )}
           </div>
           <button type="submit" className="sr-only">
             Search
@@ -119,31 +145,37 @@ function SearchInput({ initialQuery, isExpanded, onExpand, onCollapse }: SearchI
     <form onSubmit={handleSubmit} className="flex-1 md:hidden">
       <div className="relative flex items-center gap-2">
         <div className="relative flex-1">
-          <Search className="absolute left-2 sm:left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground pointer-events-none z-10" />
+          <Search className="absolute left-2 sm:left-3 top-1/2 size-5 -translate-y-1/2 text-muted-foreground pointer-events-none z-10" />
           <Input
             ref={inputRef}
             type="search"
             placeholder="Search images and videos..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="pl-8 sm:pl-10 pr-8 sm:pr-10 text-sm"
+            className="pl-8 sm:pl-10 pr-2 text-sm [&::-webkit-search-cancel-button]:hidden [&::-ms-clear]:hidden"
             autoComplete="off"
           />
         </div>
         <Button
+          type="submit"
+          variant="ghost"
+          size="icon"
+          className="shrink-0 h-9 w-9"
+          aria-label="Search"
+        >
+          <Check className="size-5" />
+        </Button>
+        <Button
           type="button"
           variant="ghost"
-          size="sm"
+          size="icon"
           onClick={handleCancel}
-          className="shrink-0 h-9 px-3"
+          className="shrink-0 h-9 w-9"
+          aria-label="Cancel"
         >
-          <X className="h-4 w-4" />
-          <span className="ml-1 hidden xs:inline">Cancel</span>
+          <X className="size-5" />
         </Button>
       </div>
-      <button type="submit" className="sr-only">
-        Search
-      </button>
     </form>
   );
 }
@@ -159,7 +191,7 @@ export function Navbar() {
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto md:max-w-full lg:max-w-7xl xl:max-w-7xl 2xl:max-w-7xl px-4">
         <div className="flex h-16 items-center gap-2 sm:gap-4">
           {/* Logo/Brand - Hidden when search is expanded on mobile */}
           <Link
@@ -169,10 +201,9 @@ export function Navbar() {
               isSearchExpanded && "hidden"
             )}
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <ImageIcon className="h-5 w-5" />
-            </div>
-            <span className="hidden sm:inline-block md:inline-block">Vizly</span>
+            <span className="hidden sm:inline-block md:inline-block font-black font-sans font text-xl">
+              Vi<span className="dark:text-blue-400 text-blue-700">z</span>ly
+            </span>
           </Link>
 
           {/* Navigation Links - Hidden when search is expanded on mobile */}
@@ -191,7 +222,7 @@ export function Navbar() {
                   : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
               )}
             >
-              <ImageIcon className="h-4 w-4" />
+              <ImageIcon className="size-5" />
               <span className="hidden xs:inline-block">Images</span>
             </Link>
             <Link
@@ -203,7 +234,7 @@ export function Navbar() {
                   : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
               )}
             >
-              <Video className="h-4 w-4" />
+              <Video className="size-5" />
               <span className="hidden xs:inline-block">Videos</span>
             </Link>
           </div>

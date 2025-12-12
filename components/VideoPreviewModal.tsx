@@ -11,6 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Heart, Download, Eye, User } from "lucide-react";
 import type { PixabayVideo } from "@/lib/pixabay";
+import { formatNumber } from "@/lib/utils";
 
 interface VideoPreviewModalProps {
   video: PixabayVideo | null;
@@ -77,22 +78,22 @@ export function VideoPreviewModal({ video, open, onOpenChange }: VideoPreviewMod
             <DialogTitle className="capitalize">{firstTag}</DialogTitle>
             <DialogDescription className="flex items-center gap-2 pt-2">
               <User className="h-4 w-4" />
-              <span>by {video.user}</span>
+              <span>By {video.user}</span>
             </DialogDescription>
           </DialogHeader>
           <div className="px-6 pb-6 space-y-4">
             <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">
                 <Eye className="h-4 w-4" />
-                <span>{video.views.toLocaleString()} views</span>
+                <span>{formatNumber(video.views)} views</span>
               </div>
               <div className="flex items-center gap-2">
                 <Heart className="h-4 w-4" />
-                <span>{video.likes.toLocaleString()} likes</span>
+                <span>{formatNumber(video.likes)} likes</span>
               </div>
               <div className="flex items-center gap-2">
                 <Download className="h-4 w-4" />
-                <span>{video.downloads.toLocaleString()} downloads</span>
+                <span>{formatNumber(video.downloads)} downloads</span>
               </div>
               <div className="flex items-center gap-2">
                 <span>Duration: {Math.floor(video.duration)}s</span>

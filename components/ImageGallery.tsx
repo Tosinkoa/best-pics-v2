@@ -6,7 +6,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useState } from "react";
 import { Heart, Download, Eye } from "lucide-react";
 import type { PixabayImage } from "@/lib/pixabay";
-import { ImagePreviewModal } from "@/components/image-preview-modal";
+import { ImagePreviewModal } from "@/components/ImagePreviewModal";
+import { formatNumber } from "@/lib/utils";
 
 interface ImageGalleryProps {
   images: PixabayImage[];
@@ -54,9 +55,9 @@ export function ImageGallery({ images, isLoading }: ImageGalleryProps) {
   return (
     <>
       <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
-        {images.map((image) => (
+        {images.map((image, index) => (
           <Card
-            key={image.id}
+            key={`${image.id} - ${index}`}
             className="group p-0 cursor-pointer overflow-hidden transition-shadow hover:shadow-lg"
             onClick={() => handleImageClick(image)}
           >
@@ -67,30 +68,28 @@ export function ImageGallery({ images, isLoading }: ImageGalleryProps) {
                   src={image.webformatURL}
                   alt={image.tags}
                   fill
-                  className={`object-cover transition-opacity duration-300 ${
-                    loadedImages.has(image.id) ? "opacity-100" : "opacity-0"
-                  }`}
+                  className={`object-cover transition-opacity duration-300 ${loadedImages.has(image.id) ? "opacity-100" : "opacity-0"
+                    }`}
                   sizes="(max-width: 640px) 50vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
                   onLoad={() => handleImageLoad(image.id)}
+                  priority={index === 0}
+                  loading={index === 0 ? "eager" : "lazy"}
                 />
                 <div className="absolute inset-0 bg-black/10 transition-colors group-hover:bg-black/0" />
-                <div className="absolute bottom-0 left-0 right-0 translate-y-0 bg-linear-to-t from-black/60 to-transparent p-2 sm:p-3 transition-transform group-hover:translate-y-full">
-                  <p className="truncate text-xs text-white/90">by {image.user}</p>
-                  <div className="flex mt-1.5 sm:mt-2 items-center justify-between text-xs sm:text-sm text-white">
-                    <div className="flex items-center gap-1 sm:gap-2">
+                <div className="absolute bottom-0 left-0 right-0 translate-y-0 bg-linear-to-t from-black/60 to-transparent p-2 sm:p-3">
+                  <p className="truncate text-xs md:text-sm text-white/90 capitalize">{image.tags.split(',')[0].trim()}</p>
+                  <div className="flex mt-1.5 sm:mt-2 items-center justify-between text-xs text-white">
+                    <div className="flex items-center gap-1">
                       <Eye className="h-3 w-3 sm:h-4 sm:w-4" />
-                      <span className="hidden xs:inline">{image.views.toLocaleString()}</span>
-                      <span className="xs:hidden">{(image.views / 1000).toFixed(0)}k</span>
+                      <span>{formatNumber(image.views)}</span>
                     </div>
-                    <div className="flex items-center gap-1 sm:gap-2">
+                    <div className="flex items-center gap-1">
                       <Heart className="h-3 w-3 sm:h-4 sm:w-4" />
-                      <span className="hidden xs:inline">{image.likes.toLocaleString()}</span>
-                      <span className="xs:hidden">{(image.likes / 1000).toFixed(0)}k</span>
+                      <span>{formatNumber(image.likes)}</span>
                     </div>
-                    <div className="flex items-center gap-1 sm:gap-2">
+                    <div className="flex items-center gap-1">
                       <Download className="h-3 w-3 sm:h-4 sm:w-4" />
-                      <span className="hidden xs:inline">{image.downloads.toLocaleString()}</span>
-                      <span className="xs:hidden">{(image.downloads / 1000).toFixed(0)}k</span>
+                      <span>{formatNumber(image.downloads)}</span>
                     </div>
                   </div>
                 </div>

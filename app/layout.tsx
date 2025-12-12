@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "@/components/navbar";
-import { ThemeProvider } from "@/components/theme-provider";
+import { Navbar } from "@/components/Navbar";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import { Suspense } from "react";
 
 const geistSans = Geist({
@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Vizly - Free Stock Images & Videos",
   description:
-    "Discover and download high-quality free stock images and videos from Pixabay. Browse millions of stunning visuals for your next project.",
+    "Discover and download high quality free stock images and videos from Pixabay. Browse millions of stunning visuals for your next project.",
 };
 
 export default function RootLayout({

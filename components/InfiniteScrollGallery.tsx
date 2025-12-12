@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
-import { ImageGallery } from "@/components/image-gallery";
+import { ImageGallery } from "@/components/ImageGallery";
 import { Loader2 } from "lucide-react";
 import type { PixabayImage, PixabayResponse } from "@/lib/pixabay";
 
