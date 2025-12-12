@@ -197,12 +197,46 @@ export function Navbar() {
           <Link
             href="/"
             className={cn(
-              "flex items-center gap-2 font-semibold shrink-0 transition-all duration-200",
+              "flex items-center gap-1.5 font-semibold shrink-0 transition-all duration-200 group",
               isSearchExpanded && "hidden"
             )}
           >
-            <span className="hidden sm:inline-block md:inline-block font-black font-sans font text-xl">
-              Vi<span className="dark:text-blue-400 text-blue-700">z</span>ly
+            {/* Minimalist Geometric Logo - Always visible */}
+            <div className="relative size-12 flex items-center justify-center">
+              <svg viewBox="0 0 32 32" fill="none" className="size-12">
+                {/* Background square */}
+                <rect
+                  x="4"
+                  y="4"
+                  width="24"
+                  height="24"
+                  rx="6"
+                  className="fill-blue-600 dark:fill-blue-700 transition-colors"
+                />
+
+                {/* Overlapping geometric shapes */}
+                <rect
+                  x="10"
+                  y="10"
+                  width="12"
+                  height="12"
+                  rx="2"
+                  className="fill-white/90 dark:fill-white/95"
+                />
+                <rect
+                  x="14"
+                  y="14"
+                  width="8"
+                  height="8"
+                  rx="1.5"
+                  className="fill-blue-400 dark:fill-blue-500"
+                />
+              </svg>
+            </div>
+
+            {/* Brand Text - Hidden on mobile, visible on sm and up */}
+            <span className="inline-block font-black font-sans text-xl tracking-tight">
+              Vi<span className="text-blue-600 dark:text-blue-500">z</span>ly
             </span>
           </Link>
 

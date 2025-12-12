@@ -77,7 +77,7 @@ export function VideoGallery({ videos, isLoading }: VideoGalleryProps) {
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-2 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
         {videos.map((video, index) => {
           // Pixabay videos API provides thumbnails directly in videos object
           const getThumbnailURL = () => {
@@ -106,7 +106,7 @@ export function VideoGallery({ videos, isLoading }: VideoGalleryProps) {
               onMouseLeave={() => handleMouseLeave(video.id)}
             >
               <CardContent className="relative p-0">
-                <div className="relative aspect-[4/2] w-full overflow-hidden bg-muted">
+                <div className="relative aspect-4/2 w-full overflow-hidden bg-muted">
                   {!loadedVideos.has(video.id) && <Skeleton className="absolute inset-0" />}
 
                   {/* Thumbnail Image - Using regular img for better compatibility with external domains */}
@@ -115,12 +115,13 @@ export function VideoGallery({ videos, isLoading }: VideoGalleryProps) {
                     <img
                       src={thumbnailURL}
                       alt={video.tags}
-                      className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${isHovered
-                        ? "opacity-0"
-                        : loadedVideos.has(video.id)
+                      className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
+                        isHovered
+                          ? "opacity-0"
+                          : loadedVideos.has(video.id)
                           ? "opacity-100"
                           : "opacity-0"
-                        }`}
+                      }`}
                       onLoad={() => handleVideoLoad(video.id)}
                       onError={(e) => {
                         console.error("Failed to load thumbnail:", thumbnailURL);
@@ -162,8 +163,9 @@ export function VideoGallery({ videos, isLoading }: VideoGalleryProps) {
                         }
                       }}
                       src={previewVideoURL}
-                      className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${isHovered ? "opacity-100" : "opacity-0"
-                        }`}
+                      className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
+                        isHovered ? "opacity-100" : "opacity-0"
+                      }`}
                       muted
                       loop
                       playsInline
@@ -180,7 +182,11 @@ export function VideoGallery({ videos, isLoading }: VideoGalleryProps) {
                   )}
 
                   {/* Play button overlay - hide on hover */}
-                  <div className={`absolute inset-0 flex items-center justify-center pointer-events-none transition-all duration-300 ${isHovered ? "opacity-0 scale-90" : "opacity-100 scale-100"}`}>
+                  <div
+                    className={`absolute inset-0 flex items-center justify-center pointer-events-none transition-all duration-300 ${
+                      isHovered ? "opacity-0 scale-90" : "opacity-100 scale-100"
+                    }`}
+                  >
                     <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-white/10 backdrop-blur-md border border-white/20 shadow-lg">
                       <Play
                         className="ml-1 h-5 w-5 sm:h-6 sm:w-6 text-white"
@@ -189,11 +195,15 @@ export function VideoGallery({ videos, isLoading }: VideoGalleryProps) {
                     </div>
                   </div>
 
-
-
                   {/* Details overlay - Hide on hover */}
-                  <div className={`absolute bottom-0 left-0 right-0 translate-y-0 bg-linear-to-t from-black/80 via-black/40 to-transparent p-2 sm:p-3 z-10 transition-opacity duration-300 ${isHovered ? "opacity-0" : "opacity-100"}`}>
-                    <p className="truncate text-xs text-white/90 capitalize">{video.tags.split(',')[0].trim()}</p>
+                  <div
+                    className={`absolute bottom-0 left-0 right-0 translate-y-0 bg-linear-to-t from-black/80 via-black/40 to-transparent p-2 sm:p-3 z-10 transition-opacity duration-300 ${
+                      isHovered ? "opacity-0" : "opacity-100"
+                    }`}
+                  >
+                    <p className="truncate text-xs text-white/90 capitalize">
+                      {video.tags.split(",")[0].trim()}
+                    </p>
                     <div className="mt-1.5 sm:mt-2 flex items-center justify-between text-xs sm:text-sm text-white">
                       <div className="flex items-center gap-1 sm:gap-2">
                         <Eye className="h-3 w-3 sm:h-4 sm:w-4" />
@@ -213,7 +223,10 @@ export function VideoGallery({ videos, isLoading }: VideoGalleryProps) {
                   {/* Progressive Border (Progress Bar) */}
                   {isHovered && (
                     <div className="absolute bottom-0 left-0 right-0 h-1 bg-gray-500/30 z-20">
-                      <div className="h-full bg-white transition-all ease-linear" style={{ width: `${progress}%` }} />
+                      <div
+                        className="h-full bg-white transition-all ease-linear"
+                        style={{ width: `${progress}%` }}
+                      />
                     </div>
                   )}
                 </div>
@@ -226,7 +239,7 @@ export function VideoGallery({ videos, isLoading }: VideoGalleryProps) {
             {Array.from({ length: 4 }).map((_, i) => (
               <Card key={`loading-${i}`} className="p-0 overflow-hidden">
                 <CardContent className="p-0">
-                  <Skeleton className="aspect-[4/3] w-full" />
+                  <Skeleton className="aspect-4/3 w-full" />
                 </CardContent>
               </Card>
             ))}

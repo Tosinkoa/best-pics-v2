@@ -54,7 +54,7 @@ export function ImageGallery({ images, isLoading }: ImageGalleryProps) {
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
         {images.map((image, index) => (
           <Card
             key={`${image.id} - ${index}`}
@@ -68,26 +68,29 @@ export function ImageGallery({ images, isLoading }: ImageGalleryProps) {
                   src={image.webformatURL}
                   alt={image.tags}
                   fill
-                  className={`object-cover transition-opacity duration-300 ${loadedImages.has(image.id) ? "opacity-100" : "opacity-0"
-                    }`}
+                  className={`object-cover transition-opacity duration-300 ${
+                    loadedImages.has(image.id) ? "opacity-100" : "opacity-0"
+                  }`}
                   sizes="(max-width: 640px) 50vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
                   onLoad={() => handleImageLoad(image.id)}
                   priority={index === 0}
                   loading={index === 0 ? "eager" : "lazy"}
                 />
                 <div className="absolute inset-0 bg-black/10 transition-colors group-hover:bg-black/0" />
-                <div className="absolute bottom-0 left-0 right-0 translate-y-0 bg-linear-to-t from-black/60 to-transparent p-2 sm:p-3">
-                  <p className="truncate text-xs md:text-sm text-white/90 capitalize">{image.tags.split(',')[0].trim()}</p>
+                <div className="absolute bottom-0 left-0 right-0 translate-y-0 bg-linear-to-t from-black/60 to-transparent p-1.5 sm:p-3">
+                  <p className="truncate text-xs md:text-sm text-white/90 capitalize">
+                    {image.tags.split(",")[0].trim()}
+                  </p>
                   <div className="flex mt-1.5 sm:mt-2 items-center justify-between text-xs text-white">
-                    <div className="flex items-center gap-1">
+                    <div className="flex items-center gap-0.5 sm:gap-1">
                       <Eye className="h-3 w-3 sm:h-4 sm:w-4" />
                       <span>{formatNumber(image.views)}</span>
                     </div>
-                    <div className="flex items-center gap-1">
+                    <div className="flex items-center gap-0.5 sm:gap-1">
                       <Heart className="h-3 w-3 sm:h-4 sm:w-4" />
                       <span>{formatNumber(image.likes)}</span>
                     </div>
-                    <div className="flex items-center gap-1">
+                    <div className="flex items-center gap-0.5 sm:gap-1">
                       <Download className="h-3 w-3 sm:h-4 sm:w-4" />
                       <span>{formatNumber(image.downloads)}</span>
                     </div>
