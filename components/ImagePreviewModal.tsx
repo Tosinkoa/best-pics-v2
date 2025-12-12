@@ -65,7 +65,7 @@ export function ImagePreviewModal({ image, open, onOpenChange }: ImagePreviewMod
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden p-0">
+        <DialogContent className="w-[calc(100%-2rem)] max-w-4xl max-h-[90vh] overflow-hidden p-0">
           <div className="relative aspect-video w-full bg-muted">
             <Image
               src={image.largeImageURL}
@@ -77,34 +77,42 @@ export function ImagePreviewModal({ image, open, onOpenChange }: ImagePreviewMod
             />
           </div>
           <DialogHeader className="px-6">
-            <DialogTitle className="capitalize">{firstTag}</DialogTitle>
-            <DialogDescription className="flex items-center gap-2 pt-2">
-              <User className="h-4 w-4" />
+            <DialogTitle className="capitalize text-base sm:text-lg">{firstTag}</DialogTitle>
+            <DialogDescription className="flex items-center gap-2 pt-2 text-xs sm:text-sm">
+              <User className="h-3 w-3 sm:h-4 sm:w-4" />
               <span>by {image.user}</span>
             </DialogDescription>
           </DialogHeader>
           <div className="px-6 pb-6 space-y-4">
-            <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-              <div className="flex items-center gap-2">
-                <Eye className="h-4 w-4" />
+            <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm text-muted-foreground">
+              <div className="flex items-center gap-1 sm:gap-2">
+                <Eye className="h-3 w-3 sm:h-4 sm:w-4" />
                 <span>{formatNumber(image.views)} views</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Heart className="h-4 w-4" />
+              <div className="flex items-center gap-1 sm:gap-2">
+                <Heart className="h-3 w-3 sm:h-4 sm:w-4" />
                 <span>{formatNumber(image.likes)} likes</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Download className="h-4 w-4" />
+              <div className="flex items-center gap-1 sm:gap-2">
+                <Download className="h-3 w-3 sm:h-4 sm:w-4" />
                 <span>{formatNumber(image.downloads)} downloads</span>
               </div>
             </div>
             <div className="flex gap-2">
-              <Button onClick={handleDownload} disabled={isDownloading} className="flex-1">
-                <Download className="mr-2 h-4 w-4" />
+              <Button
+                onClick={handleDownload}
+                disabled={isDownloading}
+                className="flex-1 text-xs sm:text-sm"
+              >
+                <Download className="mr-2 h-3 w-3 sm:h-4 sm:w-4" />
                 {isDownloading ? "Downloading..." : "Download"}
               </Button>
-              <Button onClick={handleViewOriginal} variant="outline" className="flex-1">
-                <ExternalLink className="mr-2 h-4 w-4" />
+              <Button
+                onClick={handleViewOriginal}
+                variant="outline"
+                className="flex-1 text-xs sm:text-sm"
+              >
+                <ExternalLink className="mr-2 h-3 w-3 sm:h-4 sm:w-4" />
                 View Original
               </Button>
             </div>
@@ -115,6 +123,9 @@ export function ImagePreviewModal({ image, open, onOpenChange }: ImagePreviewMod
       {/* Full-size Original Image Dialog */}
       <Dialog open={showOriginal} onOpenChange={setShowOriginal}>
         <DialogContent className="max-w-[95vw]! w-[95vw]! max-h-[95vh] h-[95vh] p-0 overflow-hidden border-0">
+          <DialogHeader className="sr-only">
+            <DialogTitle>Full-size image: {firstTag}</DialogTitle>
+          </DialogHeader>
           <div className="relative w-full h-full bg-black">
             <Image
               src={image.largeImageURL}

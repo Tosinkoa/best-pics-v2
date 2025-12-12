@@ -63,7 +63,7 @@ export function VideoPreviewModal({ video, open, onOpenChange }: VideoPreviewMod
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden p-0">
+        <DialogContent className="w-[calc(100%-2rem)] max-w-4xl max-h-[90vh] overflow-hidden p-0">
           <div className="relative aspect-video w-full bg-black">
             <video
               src={videoURL}
@@ -75,24 +75,24 @@ export function VideoPreviewModal({ video, open, onOpenChange }: VideoPreviewMod
             </video>
           </div>
           <DialogHeader className="px-6 pb-4">
-            <DialogTitle className="capitalize">{firstTag}</DialogTitle>
-            <DialogDescription className="flex items-center gap-2 pt-2">
-              <User className="h-4 w-4" />
+            <DialogTitle className="capitalize text-base sm:text-lg">{firstTag}</DialogTitle>
+            <DialogDescription className="flex items-center gap-2 pt-2 text-xs sm:text-sm">
+              <User className="h-3 w-3 sm:h-4 sm:w-4" />
               <span>By {video.user}</span>
             </DialogDescription>
           </DialogHeader>
           <div className="px-6 pb-6 space-y-4">
-            <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-              <div className="flex items-center gap-2">
-                <Eye className="h-4 w-4" />
+            <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm text-muted-foreground">
+              <div className="flex items-center gap-1 sm:gap-2">
+                <Eye className="h-3 w-3 sm:h-4 sm:w-4" />
                 <span>{formatNumber(video.views)} views</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Heart className="h-4 w-4" />
+              <div className="flex items-center gap-1 sm:gap-2">
+                <Heart className="h-3 w-3 sm:h-4 sm:w-4" />
                 <span>{formatNumber(video.likes)} likes</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Download className="h-4 w-4" />
+              <div className="flex items-center gap-1 sm:gap-2">
+                <Download className="h-3 w-3 sm:h-4 sm:w-4" />
                 <span>{formatNumber(video.downloads)} downloads</span>
               </div>
               <div className="flex items-center gap-2">
@@ -105,7 +105,7 @@ export function VideoPreviewModal({ video, open, onOpenChange }: VideoPreviewMod
                 disabled={isDownloading || !videoURL}
                 className="flex-1"
               >
-                <Download className="mr-2 h-4 w-4" />
+                <Download className="mr-2 h-3 w-3 sm:h-4 sm:w-4" />
                 {isDownloading ? "Downloading..." : "Download"}
               </Button>
             </div>
